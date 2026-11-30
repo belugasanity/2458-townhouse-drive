@@ -41,7 +41,7 @@ const caption = document.querySelector('#lightbox-caption');
 const count = document.querySelector('#lightbox-count');
 const main = box.querySelector('.lightbox-main');
 let current = 0, selectedPlan = 'all', lastFocus = null, visiblePhotos = photos.map((_,i)=>i);
-function track(event,params={}){window.dataLayer = window.dataLayer || []; window.dataLayer.push({...params,event});}
+function track(event,params={}){if(typeof window.gtag === 'function') window.gtag('event',event,{...params,send_to:'G-KFNE65QBR8'});}
 function renderGallery(filter='all'){
  visiblePhotos = photos.map((_, i)=>i).filter(i=>filter==='all'||photos[i][2]===filter||(filter==='upstairs'&&photos[i][2]==='suite'));
  grid.replaceChildren();
