@@ -41,7 +41,7 @@ const caption = document.querySelector('#lightbox-caption');
 const count = document.querySelector('#lightbox-count');
 const main = box.querySelector('.lightbox-main');
 let current = 0, selectedPlan = 'all', lastFocus = null, visiblePhotos = photos.map((_,i)=>i);
-function track(event,params={}){if(typeof window.gtag === 'function') window.gtag('event',event,params);}
+function track(event,params={}){window.dataLayer = window.dataLayer || []; window.dataLayer.push({...params,event});}
 function renderGallery(filter='all'){
  visiblePhotos = photos.map((_, i)=>i).filter(i=>filter==='all'||photos[i][2]===filter||(filter==='upstairs'&&photos[i][2]==='suite'));
  grid.replaceChildren();
@@ -87,4 +87,5 @@ document.querySelector('#share').addEventListener('click',async()=>{
  try{if(navigator.share){await navigator.share({title:document.title,url});status.textContent='Property shared.';}else if(navigator.clipboard){await navigator.clipboard.writeText(url);status.textContent='Link copied.';}else{status.textContent=url;}track('share_property');}catch(err){if(err.name!=='AbortError')status.textContent=url;}
 });
 document.querySelectorAll('a[href="#showing"]').forEach(a=>a.addEventListener('click',()=>track('showing_cta_click')));
+
 
