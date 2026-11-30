@@ -15,7 +15,18 @@ const photos = [
  ["powder-room","Main-level half bathroom","living"],
  ["primary-suite-alt","Primary bedroom, another angle","suite"],
  ["primary-shower","Primary suite shower","suite"],
- ["walk-in-closet","Primary walk-in closet","suite"]
+ ["walk-in-closet","Primary walk-in closet","suite"],
+ ["street-view","Harvest Park streetscape","exterior"],
+ ["front-entry","Covered front entry","exterior"],
+ ["laundry","Upstairs laundry room","upstairs"],
+ ["second-bedroom","Second bedroom","upstairs"],
+ ["upstairs-bath","Upstairs full bathroom","upstairs"],
+ ["third-bedroom","Third bedroom with mountain views","upstairs"],
+ ["basement-office","Finished basement office","basement"],
+ ["basement-flex","Unfinished basement expansion area","basement"],
+ ["basement-storage","Basement storage shelving","basement"],
+ ["backyard","Private fenced backyard and patio","exterior"],
+ ["garage","Two-car garage with overhead storage","living"]
 ];
 const plans = {
  all:["All three levels","2,296 total sq ft","Approximately 1,837 finished sq ft, including a basement that is reported as 30% finished."],
@@ -32,7 +43,7 @@ const main = box.querySelector('.lightbox-main');
 let current = 0, selectedPlan = 'all', lastFocus = null, visiblePhotos = photos.map((_,i)=>i);
 function track(event,params={}){if(typeof window.gtag === 'function') window.gtag('event',event,params);}
 function renderGallery(filter='all'){
- visiblePhotos = photos.map((_, i)=>i).filter(i=>filter==='all'||photos[i][2]===filter);
+ visiblePhotos = photos.map((_, i)=>i).filter(i=>filter==='all'||photos[i][2]===filter||(filter==='upstairs'&&photos[i][2]==='suite'));
  grid.replaceChildren();
  for(const i of visiblePhotos){
   const [file,label] = photos[i]; const button = document.createElement('button');
@@ -76,3 +87,4 @@ document.querySelector('#share').addEventListener('click',async()=>{
  try{if(navigator.share){await navigator.share({title:document.title,url});status.textContent='Property shared.';}else if(navigator.clipboard){await navigator.clipboard.writeText(url);status.textContent='Link copied.';}else{status.textContent=url;}track('share_property');}catch(err){if(err.name!=='AbortError')status.textContent=url;}
 });
 document.querySelectorAll('a[href="#showing"]').forEach(a=>a.addEventListener('click',()=>track('showing_cta_click')));
+
